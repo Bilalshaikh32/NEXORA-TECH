@@ -18,7 +18,7 @@ NEXORA TECH is a clean, modern storefront experience focused on premium visuals,
 - Animated cart drawer
 - Add-to-cart toast
 - Responsive mobile menu
-- Keyboard accessibility
+- Keyboard focus and reduced-motion support
 - Smooth motion and clean UI styling
 
 ## Pages
@@ -45,7 +45,7 @@ NEXORA TECH is a clean, modern storefront experience focused on premium visuals,
 ## Getting Started
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -72,7 +72,7 @@ public/
 
 ## Deployment
 
-This project is ready for Netlify deployment.
+This project includes a Netlify build and SPA fallback configuration.
 
 ### Netlify settings
 
@@ -94,15 +94,15 @@ A `netlify.toml` file is already included.
 - Realistic studio-style product presentation across Home, Shop, Product Details and cart
 - Accessibility and reduced-motion support
 
-## QA and final verification
+## QA work sample
 
-Read [QA_REPORT.md](./QA_REPORT.md) for the source audit, files changed, commands executed, and a detailed manual test checklist.
+Start with the [checkout focus bug and retest](QA_REPORT.md#checkout-focus-regression) for reproduction steps, expected vs. actual behavior, and scope. The [browser regression](tests/checkout_focus_browser.py) checks the running demo end to end. The Node suite covers cart stock limits, validation and local assets.
 
 ```bash
+npm ci
 npm run test:logic
 npm run build
+npm run preview
 ```
 
-The Vite production build requires a successful `npm install`. The sandbox used for this QA revision could not reach the npm registry, so build and real React browser verification must be completed on a machine with dependency access before submitting the site.
-
-For Netlify, the existing `netlify.toml` uses `npm run build`, publishes `dist`, and includes a SPA fallback for deep product routes. The site remains frontend-only; contact and checkout are simulations and must not collect real payment details.
+See the QA report for the exact checks and outcomes. The site is a storefront simulation: no real orders, payments, shipping or messages are processed.
