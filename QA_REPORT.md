@@ -1,6 +1,32 @@
-# NEXORA TECH — Task 02 Source Audit & QA Report
+# NEXORA TECH: QA evidence
 
-Review date: 16 October 2026
+## Checkout focus regression
+
+**Reported behavior on base commit `fd04b84`:** When both Email address and Street address were left blank in demo checkout, focus went to Street address. Email address appears earlier in the form. Keyboard users could miss an earlier error and need to backtrack.
+
+**Reproduce:** Open `/product/pulse-x1`, add one item, open Cart and continue to checkout. Fill the other fields with sample values, leave Email address and Street address blank, and choose **Place demo order**. Both fields should show errors, with focus on Email address. Enter `demo@example.com` and submit again; focus should move to Street address. Enter a fictional address and submit; the demo confirmation should display and the cart should clear.
+
+**Fix:** The validator reports problems in a different order from the on-screen form. After rendering the errors, Checkout now focuses the first input with `aria-invalid="true"` within its own form, in form order. Validation rules, styling and other routes are unchanged.
+
+**Verification (15 December 2026):** On the unmodified Vite preview, the browser test reproduced the failure: both fields were marked invalid but Email did not receive focus. On the corrected Vite preview, desktop (1280 × 800) and mobile-width (390 × 844) Chromium runs both passed: Email first, then Street after correction, then demo confirmation and an empty cart. All 10 existing Node tests and the Vite production build passed.
+
+**Scope:** This is an AI-assisted fix and test in a local built storefront. It is not a live-site, multi-browser, actual-device, screen-reader or full accessibility audit. No real personal details or payments were used. Test requests are limited to the local preview server.
+
+### Run the browser regression
+
+From the repository root, run `npm ci`, `npm run build` and `npm run preview`. In a separate terminal with Python and Playwright available:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/checkout_focus_browser.py
+```
+
+The test defaults to `http://127.0.0.1:4173`. Set `NEXORA_TEST_URL` if your local preview uses another port.
+
+---
+
+### Historical source audit (16 October 2026)
 Base: `NEXORA_TECH_Visual_Refresh_V2.zip` (existing React + Vite app)
 Scope: Frontend only. No backend, database, authentication, order processing, or payment services were added.
 
@@ -44,7 +70,7 @@ No visual design, product artwork, color palette, typography, animation, or rout
 6. **`npm install --no-audit --no-fund --fetch-retries=0 --fetch-timeout=12000`: FAILED.** npm registry DNS request returned `EAI_AGAIN`.
 7. **`npm run build`: FAILED / BLOCKED.** `vite: not found` because npm packages could not be installed.
 
-## Tests NOT completed in this environment
+## Tests not completed in the October environment
 
 - Real React app rendering, browser console and accessibility audits
 - Interactive browser E2E scenarios including form submission, wishlist, light/dark switch and cart reset
@@ -53,7 +79,7 @@ No visual design, product artwork, color palette, typography, animation, or rout
 
 Do not treat these as passed.
 
-## Local verification required before deploying
+## Broader manual checklist before deployment
 
 ```bash
 npm install
@@ -88,6 +114,6 @@ If the GitHub repository contains an outer `NEXORA_TECH` directory instead of th
 
 Vercel alternative: framework preset Vite, build `npm run build`, output `dist`. Add a Vercel SPA rewrite before relying on direct product route refreshes; only Netlify rewrites are included here.
 
-## Remaining limitation
+## Historical limitations
 
 The environment did not allow installation from npm, so the package is **source-audited and unit-tested**, not production-build-verified. Run local installation, production build, and real browser checks prior to final submission. The checkout and contact flows intentionally simulate completion with no real transactions or outgoing messages.

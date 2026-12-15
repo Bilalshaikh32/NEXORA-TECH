@@ -8,7 +8,16 @@ import {validateCheckout} from '../utils/validation';
 const initial={firstName:'',lastName:'',email:'',phone:'',address:'',city:'',province:'',postal:''};
 export default function Checkout(){const {cart,subtotal,shipping,total,clearCart,count}=useStore();const navigate=useNavigate();const [form,setForm]=useState(initial);const [errors,setErrors]=useState({});const [receipt,setReceipt]=useState(null);
  function change(key,value){setForm(x=>({...x,[key]:value}));if(errors[key])setErrors(x=>{const next={...x};delete next[key];return next;});}
- function submit(e){e.preventDefault();const err=validateCheckout(form,cart.length>0);setErrors(err);if(Object.keys(err).length){const firstField=Object.keys(err)[0];requestAnimationFrame(()=>document.getElementById(firstField)?.focus());return;}
+ function submit(e){
+   e.preventDefault();
+   const checkoutForm=e.currentTarget;
+   const err=validateCheckout(form,cart.length>0);
+   setErrors(err);
+   if(Object.keys(err).length){
+     // After React renders the errors, select the first marked field in form order.
+     requestAnimationFrame(()=>checkoutForm.querySelector('input[aria-invalid="true"]')?.focus());
+     return;
+   }
  const demoId=`NX-DEMO-${Math.floor(Date.now()%900000+100000)}`;setReceipt({id:demoId,total,count});clearCart();setForm(initial);
  }
  if(receipt)return <section className="container checkout-success"><div className="success-mark"><CheckCircle2 size={48}/></div><span className="eyebrow">DEMO CHECKOUT COMPLETE</span><h1>Nice choice.<br/><em>You're all set.</em></h1><p>Your checkout was simulated successfully. <strong>No order was sent, no shipping arranged, and no payment collected.</strong></p><div className="confirmation-box"><div><span>DEMO REFERENCE</span><strong>{receipt.id}</strong></div><div><span>ITEMS IN DEMO ORDER</span><strong>{receipt.count}</strong></div><div><span>SIMULATED TOTAL</span><strong>{money(receipt.total)}</strong></div></div><Link to="/shop" className="btn btn-primary">Discover more tech <ArrowRight size={18}/></Link></section>;
