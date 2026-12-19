@@ -8,7 +8,6 @@ import {
   Keyboard,
   Package,
   ShieldCheck,
-  Sparkles,
   Truck,
   Watch,
   Zap,
@@ -43,7 +42,7 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="hero-kicker"
             >
-              <span className="pulse-dot" /> PREMIUM ELECTRONICS CURATED FOR MODERN LIVING
+              <span className="pulse-dot" /> INTERACTIVE ELECTRONICS STOREFRONT
             </motion.div>
 
             <motion.h1
@@ -51,11 +50,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08, duration: 0.65 }}
             >
-              CLEAN TECH.
-              <br />
-              <span>SHARP DETAILS.</span>
-              <br />
-              <em>BETTER EVERYDAY.</em>
+              Good tech.<br />
+              <em>Better days.</em>
             </motion.h1>
 
             <motion.p
@@ -63,8 +59,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.55 }}
             >
-              Explore a refined collection of headphones, wearables, desk gear and accessories presented with a premium,
-              modern shopping experience.
+              Headphones, wearables and desk essentials. Browse the demo catalog, save your favorites, and try the checkout without placing a real order.
             </motion.p>
 
             <motion.div
@@ -87,10 +82,9 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
             >
-              <span>Fast browsing</span>
-              <span>Smart filters</span>
-              <span>Wishlist</span>
-              <span>Elegant checkout flow</span>
+              <span>Product filters</span>
+              <span>Saved favorites</span>
+              <span>No real payments</span>
             </motion.div>
 
             <div className="hero-stats">
@@ -103,7 +97,7 @@ export default function Home() {
               </span>
               <i />
               <span>
-                01 <small>CLEAN EXPERIENCE</small>
+                PKR <small>DEMO PRICES</small>
               </span>
             </div>
           </div>
@@ -113,39 +107,14 @@ export default function Home() {
             <div className="hero-orbit orbit-two" />
             <span className="hero-visual-top">[ FEATURED / AUDIO / 001 ]</span>
 
-            <motion.div
-              className="hero-float-card hero-float-left"
-              initial={{ opacity: 0, x: -24, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.55 }}
-            >
-              <Sparkles size={16} />
-              <div>
-                <strong>Clean product visuals</strong>
-                <span>Studio-style presentation</span>
-              </div>
-            </motion.div>
-
             <motion.img
               src="/images/hero-headphones.webp"
+              fetchPriority="high"
               alt="Pulse X1 Wireless headphones product photo"
               initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
               animate={{ opacity: 1, scale: 1, rotate: 0, y: reduceMotion ? 0 : [0, -10, 0] }}
               transition={{ duration: reduceMotion ? 0 : 0.95, delay: reduceMotion ? 0 : 0.12, y: { duration: 6, repeat: Infinity, ease: 'easeInOut' } }}
             />
-
-            <motion.div
-              className="hero-float-card hero-float-right"
-              initial={{ opacity: 0, x: 24, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ delay: 0.58, duration: 0.55 }}
-            >
-              <div className="hero-rating">✦</div>
-              <div>
-                <strong>Featured selection</strong>
-                <span>Elegant comfort and sound</span>
-              </div>
-            </motion.div>
 
             <div className="hero-visual-caption">
               <div>
@@ -158,7 +127,6 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="hero-side-text">DESIGNED FOR FOCUS • TUNED FOR DAILY LIFE</div>
           </div>
         </div>
 
@@ -166,7 +134,7 @@ export default function Home() {
           <div className="scroll-cue">
             <ArrowDown size={15} /> SCROLL TO DISCOVER
           </div>
-          <span>MODERN TECH WITH A CLEANER, MORE PREMIUM FEEL.</span>
+          <span>PORTFOLIO DEMO · NO ACTUAL ORDERS</span>
         </div>
       </section>
 
