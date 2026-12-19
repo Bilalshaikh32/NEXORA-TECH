@@ -157,3 +157,28 @@ h1,h2,h3{font-weight:700;letter-spacing:-.06em}
   .shop-toolbar .shop-search { width:100%; }
 }
 @media(max-width:380px) { .hero-actions { flex-wrap:wrap; } .hero-visual { aspect-ratio:1.09; } }
+
+/* NEXORA circuit emblem and real editorial photos; keep the approved store layout. */
+.brand-mark{display:block;flex:none;border-radius:8px}
+.footer-brand-lockup{display:inline-flex;align-items:center;gap:.55rem}
+.hero-photo{margin:0;isolation:isolate}
+.hero-photo::before{inset:.65rem;z-index:1;pointer-events:none;border-color:#b7dcdd3b}
+.hero-visual.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:center 47%;z-index:0}
+.hero-photo .hero-visual-top{z-index:2;background:#101c26;padding:.4rem .6rem;border-radius:5px;color:#d7f5f5}
+.hero-photo .hero-visual-caption{z-index:2}
+.hero-photo-credit{width:fit-content;color:var(--muted);font-size:.68rem;line-height:1.4;text-decoration:underline;text-underline-offset:2px}
+.hero-photo-action{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:.7rem;background:var(--cyan);color:var(--ink)}
+.hero-photo-action:focus-visible,.hero-photo-credit:focus-visible,.editorial-photo a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.editorial-photo{margin:0;flex-direction:column;gap:.65rem;padding:1.25rem 1rem}
+.editorial-photo img{width:min(100%,510px);height:auto;max-height:78%;object-fit:cover}
+.editorial-photo figcaption{color:#c8e1e8;font:500 11px/1.5 'IBM Plex Mono',monospace;text-align:center}
+.editorial-photo a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .hero-visual.hero-photo>img{transition:transform .42s cubic-bezier(.24,.7,.3,1)}
+  .hero-photo:focus-within>img{transform:scale(1.035)}
+  .hero-photo-action{transition:transform .22s ease}
+  .hero-photo-action:hover{transform:translate(2px,-2px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.hero-photo:hover>img{transform:scale(1.035)}}
+@media (max-width:767px){.editorial-photo{min-height:0;height:auto;padding:1rem 1rem 1.25rem}.editorial-photo img{max-height:235px}.brand-mark{width:29px;height:29px}}
+@media (max-width:380px){.brand-mark{width:25px;height:25px}.hero-photo .hero-visual-top{font-size:.55rem}.hero-photo-credit{font-size:.6rem}}

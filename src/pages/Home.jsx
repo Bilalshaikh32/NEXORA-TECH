@@ -13,9 +13,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { products, productImage, money } from '../data/products';
+import { products } from '../data/products';
 import ProductCard from '../components/ProductCard';
-import { useStore } from '../context/StoreContext';
 
 const tiles = [
   { name: 'Audio', icon: Headphones, num: '01', text: 'SIGNATURE SOUND & EVERYDAY LISTENING' },
@@ -26,7 +25,6 @@ const tiles = [
 ];
 
 export default function Home() {
-  const { addToCart } = useStore();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -37,7 +35,7 @@ export default function Home() {
         <div className="hero-grid container">
           <div className="hero-copy">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="hero-kicker"
@@ -46,7 +44,7 @@ export default function Home() {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 22 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08, duration: 0.65 }}
             >
@@ -55,16 +53,16 @@ export default function Home() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.55 }}
             >
-              Headphones, wearables and desk essentials. Browse the demo catalog, save your favorites, and try the checkout without placing a real order.
+              Headphones, wearables and desk essentials. Browse the illustrated demo catalog, save favorites, and try checkout without placing a real order.
             </motion.p>
 
             <motion.div
               className="hero-actions"
-              initial={{ opacity: 0, y: 10 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.28 }}
             >
@@ -78,7 +76,7 @@ export default function Home() {
 
             <motion.div
               className="hero-chip-row"
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
             >
@@ -102,32 +100,24 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="hero-orbit orbit-one" />
-            <div className="hero-orbit orbit-two" />
-            <span className="hero-visual-top">[ FEATURED / AUDIO / 001 ]</span>
-
-            <motion.img
-              src="/images/hero-headphones.webp"
+          <figure className="hero-visual hero-photo">
+            <img
+              src="/images/headphones-editorial.webp"
               fetchPriority="high"
-              alt="Pulse X1 Wireless headphones product photo"
-              initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0, y: reduceMotion ? 0 : [0, -10, 0] }}
-              transition={{ duration: reduceMotion ? 0 : 0.95, delay: reduceMotion ? 0 : 0.12, y: { duration: 6, repeat: Infinity, ease: 'easeInOut' } }}
+              alt="Black over-ear headphones photographed on a dark surface"
             />
-
-            <div className="hero-visual-caption">
+            <span className="hero-visual-top">[ AUDIO EDITORIAL / 001 ]</span>
+            <figcaption className="hero-visual-caption">
               <div>
-                <span className="eyebrow">FEATURED / AUDIO COLLECTION</span>
-                <strong>Pulse X1 Wireless</strong>
-                <span>{money(products[0].price)}</span>
+                <span className="eyebrow">REAL PHOTO · NOT A CATALOG ITEM</span>
+                <strong>Listening essentials</strong>
+                <a className="hero-photo-credit" href="https://unsplash.com/photos/black-wireless-headphones-on-black-surface-xR4JHzr69Og">Photo: Jason Leung</a>
               </div>
-              <button onClick={() => addToCart(products[0].id)} aria-label="Add Pulse X1 to cart">
-                <ArrowUpRight size={22} />
-              </button>
-            </div>
-
-          </div>
+              <Link className="hero-photo-action" to="/shop?category=Audio" aria-label="Browse the demo audio range">
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </Link>
+            </figcaption>
+          </figure>
         </div>
 
         <div className="hero-bottom container">
@@ -235,10 +225,10 @@ export default function Home() {
               Discover audio <ArrowUpRight size={19} />
             </Link>
           </div>
-          <div className="campaign-product">
-            <img src={productImage(products[1])} alt="Studio Pro ANC headphones product photo" loading="lazy" />
-            <span>STUDIO PRO / 002</span>
-          </div>
+          <figure className="campaign-product editorial-photo">
+            <img src="/images/studio-editorial.webp" alt="Headphones and a compact music production setup photographed on a leather couch" width="840" height="560" loading="lazy" decoding="async" />
+            <figcaption>In the studio · <a href="https://commons.wikimedia.org/wiki/File:Music_production_on_couch.jpg">Photo: SplitShire (CC0)</a></figcaption>
+          </figure>
         </div>
       </section>
 
