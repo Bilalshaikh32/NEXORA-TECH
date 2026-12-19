@@ -182,3 +182,26 @@ h1,h2,h3{font-weight:700;letter-spacing:-.06em}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.hero-photo:hover>img{transform:scale(1.035)}}
 @media (max-width:767px){.editorial-photo{min-height:0;height:auto;padding:1rem 1rem 1.25rem}.editorial-photo img{max-height:235px}.brand-mark{width:29px;height:29px}}
 @media (max-width:380px){.brand-mark{width:25px;height:25px}.hero-photo .hero-visual-top{font-size:.55rem}.hero-photo-credit{font-size:.6rem}}
+
+/* Emerald night palette. These tokens are intentionally scoped to dark mode. */
+:root[data-theme="dark"] {
+  --bg: #081311;
+  --surface: #10211c;
+  --surface2: #172c25;
+  --elevated: #1d372c;
+  --line: rgba(163,222,195,.19);
+  --text: #edf9f2;
+  --muted: #abc9bb;
+  --quiet: #91ad9f;
+  --cyan: #67e1ab;
+  --violet: #b8e392;
+  --ink: #081d14;
+}
+:root[data-theme="dark"] .hero {
+  background: radial-gradient(ellipse at 76% 39%,#154032 0%,transparent 57%),var(--bg);
+}
+:root[data-theme="dark"] .hero-glow-one {background:#267653}
+:root[data-theme="dark"] .hero-glow-two {background:#194f3e}
+:root[data-theme="dark"] .hero-photo::before {border-color:#a8efd35c}
+:root[data-theme="dark"] .hero-photo .hero-visual-top {background:#142920;color:#d1f9e3}
+:root[data-theme="dark"] .hero-photo .hero-visual-caption {background:#122820}

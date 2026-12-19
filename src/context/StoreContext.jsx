@@ -14,7 +14,7 @@ export function StoreProvider({children}){
  const [drawer,setDrawer]=useState(false); const [toast,setToast]=useState('');const toastTimer=useRef(null);
  useEffect(()=>{try{localStorage.setItem('nexora_cart_v1',JSON.stringify(cart));}catch{}},[cart]);
  useEffect(()=>{try{localStorage.setItem('nexora_wishlist_v1',JSON.stringify(wishlist));}catch{}},[wishlist]);
- useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#080c13':'#f4f8fb');try{localStorage.setItem('nexora_theme_v1',theme);}catch{}},[theme]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#081311':'#f4f8fb');try{localStorage.setItem('nexora_theme_v1',theme);}catch{}},[theme]);
  useEffect(()=>()=>clearTimeout(toastTimer.current),[]);
  function notify(message){setToast(message);clearTimeout(toastTimer.current);toastTimer.current=setTimeout(()=>setToast(''),3200);}
  function commitCart(next){cartRef.current=next;setCart(next);}
