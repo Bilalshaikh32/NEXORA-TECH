@@ -84,7 +84,10 @@ A `netlify.toml` file is already included.
 ## Notes
 
 - Checkout flow is interface-only and intended for presentation purposes.
-- The 10 fictional products use **photorealistic AI-generated studio renders** stored locally as optimized WebP assets (not photographs of real commercial items).
+- The 10 fictional catalog listings use **AI-generated studio illustrations** stored locally as WebP assets (not photographs of real commercial items). The homepage editorial photographs are separate and do not depict any NEXORA product.
+- **Audio editorial cover:** [Jason Leung, Black wireless headphones on black surface](https://unsplash.com/photos/black-wireless-headphones-on-black-surface-xR4JHzr69Og), [Unsplash License](https://unsplash.com/license), photographed with Canon EOS R5 and published in September 2020; resized/encoded to local WebP and used as editorial context.
+- **Studio editorial:** [SplitShire, Music production on couch](https://commons.wikimedia.org/wiki/File:Music_production_on_couch.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), photographed in 2013; resized/encoded to local WebP. Neither photographer nor depicted manufacturer endorses this demo.
+- **Identity:** original NEXORA circuit-path SVG emblem used in the header, footer and favicon.
 - No real payment, order, shipping or contact-message handling occurs; this is a frontend demo.
 
 ## Visual Refresh
